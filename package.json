@@ -1,0 +1,121 @@
+{
+  "name": "ai-copilot-full",
+  "displayName": "AI Copilot Full",
+  "description": "Complete AI coding assistant with chat, file creation, and code editing",
+  "version": "0.1.0",
+  "publisher": "your-name",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Machine Learning",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiCopilot",
+          "title": "AI Copilot",
+          "icon": "media/robot.svg"
+        }
+      ]
+    },
+    "views": {
+      "aiCopilot": [
+        {
+          "type": "webview",
+          "id": "aiCopilot.chatView",
+          "name": "Chat",
+          "icon": "media/chat.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "aiCopilot.explainCode",
+        "title": "AI: Explain Code",
+        "category": "AI Copilot"
+      },
+      {
+        "command": "aiCopilot.fixCode",
+        "title": "AI: Fix Code",
+        "category": "AI Copilot"
+      },
+      {
+        "command": "aiCopilot.optimizeCode",
+        "title": "AI: Optimize Code",
+        "category": "AI Copilot"
+      },
+      {
+        "command": "aiCopilot.addComments",
+        "title": "AI: Add Comments",
+        "category": "AI Copilot"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "aiCopilot.explainCode",
+          "when": "editorHasSelection",
+          "group": "aiCopilot@1"
+        },
+        {
+          "command": "aiCopilot.fixCode",
+          "when": "editorHasSelection",
+          "group": "aiCopilot@2"
+        },
+        {
+          "command": "aiCopilot.optimizeCode",
+          "when": "editorHasSelection",
+          "group": "aiCopilot@3"
+        },
+        {
+          "command": "aiCopilot.addComments",
+          "when": "editorHasSelection",
+          "group": "aiCopilot@4"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Copilot",
+      "properties": {
+        "aiCopilot.ollamaUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama API URL"
+        },
+        "aiCopilot.model": {
+          "type": "string",
+          "default": "deepseek-coder:6.7b",
+          "description": "Model to use",
+          "enum": [
+            "deepseek-coder:6.7b",
+            "codellama:7b",
+            "codellama:13b",
+            "starcoder2:7b"
+          ]
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.19.27",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "assert": "^2.1.0"
+  }
+}
